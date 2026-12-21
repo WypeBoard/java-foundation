@@ -18,7 +18,7 @@ This is not a framework. It is a collection of small, focused modules that solve
 foundation
 ├── date/
 │   ├── core        — Interval, InstantProvider interface, domain utilities
-│   ├── spring      — Spring Boot auto-configuration for InstantProvider
+│   ├── spring      — Spring configuration for InstantProvider, imported explicitly
 │   └── test        — @TimeAware JUnit 5 extension for fixed-clock tests
 │
 ├── database/
@@ -44,7 +44,7 @@ All modules are published to GitHub Packages under the group `io.github.wypeboar
 ```kotlin
 repositories {
     maven {
-        url = uri("https://maven.pkg.github.com/wypeboard/foundation")
+        url = uri("https://maven.pkg.github.com/wypeboard/java-foundation")
         credentials {
             username = providers.gradleProperty("gpr.user").orElse(System.getenv("GITHUB_ACTOR")).get()
             password = providers.gradleProperty("gpr.key").orElse(System.getenv("GITHUB_TOKEN")).get()
@@ -82,7 +82,7 @@ dependencies {
 | Module | Artifact | What it gives you |
 |---|---|---|
 | [date/core](date/core/README.md) | `core-date` | `Interval`, `InstantProvider` interface, `IntervalUtils`, `InstantProviderUtils` |
-| [date/spring](date/spring/README.md) | `spring-date` | Spring Boot auto-configuration for `InstantProvider`, config properties |
+| [date/spring](date/spring/README.md) | `spring-date` | Spring configuration for `InstantProvider` (imported explicitly), config properties |
 | [date/test](date/test/README.md) | `test-date` | `@TimeAware` JUnit 5 extension, `DateAssertions` |
 | [database/test](database/test/README.md) | `test-database` | `@DatabaseTest`, `@CleanDatabase`, Testcontainers Postgres extension |
 | [logging/spring](logging/spring/README.md) | `spring-logging` | `@TraceLogging` AOP aspect for method-level trace logging |
@@ -111,6 +111,37 @@ Run tests for a single module:
 
 ```bash
 ./gradlew :core-date:test
+```
+
+---
+
+## Publishing
+
+The [Publish workflow](.github/workflows/publish.yml) builds, tests and publishes every module to GitHub Packages. Run it manually from the Actions tab, or publish a GitHub release. GitHub Packages won't overwrite an existing version, so bump `version` in `build.gradle` before publishing again.
+
+### Consuming from Maven
+
+Add the repository to your `pom.xml`:
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/wypeboard/java-foundation</url>
+    </repository>
+</repositories>
+```
+
+Give Maven a GitHub personal access token with `read:packages` in `~/.m2/settings.xml`. The server `id` must match the repository `id`. If a mirror is configured with `<mirrorOf>*</mirrorOf>`, exclude this repository with `*,!github` or Maven will look for the packages in the mirror:
+
+```xml
+<servers>
+    <server>
+        <id>github</id>
+        <username>YOUR_GITHUB_USER</username>
+        <password>YOUR_TOKEN</password>
+    </server>
+</servers>
 ```
 
 ---
