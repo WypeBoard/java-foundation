@@ -24,7 +24,12 @@ class TraceLoggerTest {
 
     @BeforeEach
     void setUp() {
-        logbackLogger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(LOGGER_NAME);
+        org.slf4j.Logger slf4jLogger = LoggerFactory.getLogger(LOGGER_NAME);
+        assertInstanceOf(ch.qos.logback.classic.Logger.class, slf4jLogger,
+                "SLF4J is not bound to Logback. Factory=" + LoggerFactory.getILoggerFactory().getClass()
+                        + ", logger=" + slf4jLogger.getClass()
+                        + ", source=" + slf4jLogger.getClass().getProtectionDomain().getCodeSource());
+        logbackLogger = (ch.qos.logback.classic.Logger) slf4jLogger;
         logbackLogger.setLevel(ch.qos.logback.classic.Level.ALL);
 
         appender = new ListAppender<>();
