@@ -1,4 +1,4 @@
-rootProject.name = 'foundation'
+rootProject.name = 'java-foundation'
 
 def KNOWN_TYPES = ['core', 'spring', 'test'] as Set
 

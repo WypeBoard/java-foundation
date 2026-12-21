@@ -59,15 +59,15 @@ If `request.toString()` produces `AuthRequest{password=supersecret, cardNumber=4
 
 ## Setup
 
-Register the aspect as a Spring bean. If you are using `@SpringBootApplication` with component scanning, add `LoggingConfig` to your imports or let the auto-configuration pick it up:
+The library does not use Spring Boot auto-configuration or component scanning. Import `LoggingConfig` from a small configuration class in your application, so the wiring stays visible and under your control:
 
 ```java
 @Configuration
 @Import(LoggingConfig.class)
-public class AppConfig { }
+public class LogConfig { }
 ```
 
-Or include the starter dependency if one is published — check the root README for current coordinates.
+To customise the aspect, declare your own `TraceLoggingAspect` bean and mark it `@Primary`, or skip the import and register it yourself.
 
 Make sure `spring-boot-starter-aop` is on your classpath:
 

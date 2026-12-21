@@ -1,6 +1,6 @@
 # date/spring
 
-Spring Boot auto-configuration for `InstantProvider`. Wires a `Clock` bean and a fully configured `InstantProvider` implementation from application properties.
+Spring configuration for `InstantProvider`. `DateConfig` wires a `Clock` bean and a fully configured `InstantProvider` implementation from application properties. Nothing is registered automatically: import `DateConfig` from your own configuration.
 
 Depends on [`date/core`](../core/README.md).
 
@@ -12,7 +12,7 @@ Depends on [`date/core`](../core/README.md).
 
 The production implementation of `InstantProvider`. Delegates `now()` to a Spring-managed `Clock` bean, and reads zone/bounds from `InstantProviderProperties`.
 
-Spring Boot's auto-configuration registers both beans automatically — you just inject `InstantProvider` wherever you need it:
+Once `DateConfig` is imported (see [Setup](#setup)), you just inject `InstantProvider` wherever you need it:
 
 ```java
 @Service
@@ -49,7 +49,21 @@ foundation:
 
 ### `DateConfig`
 
-The `@Configuration` class that registers the `Clock` and `InstantProvider` beans. It is picked up by Spring Boot's auto-configuration mechanism — no `@Import` needed in your application.
+The `@Configuration` class that registers the `Clock` and `InstantProvider` beans and enables `InstantProviderProperties`.
+
+---
+
+## Setup
+
+The library does not use Spring Boot auto-configuration. Import `DateConfig` from a small configuration class in your application, so the wiring stays visible and under your control:
+
+```java
+@Configuration
+@Import(DateConfig.class)
+public class DateTimeConfig { }
+```
+
+To replace one of the beans, declare your own and mark it `@Primary`, for example a fixed `Clock`. If you want to own all of the wiring, skip the import and declare `Clock` and `InstantProvider` yourself.
 
 ---
 
