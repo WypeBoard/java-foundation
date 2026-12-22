@@ -30,10 +30,9 @@ foundation
 ├── utils/
 │   ├── core        — PredicateUtils, StreamUtils
 │   └── test        — ExtentionHelper (shared JUnit 5 extension internals)
-│
-└── vcs/
-    └── core/ado/pullrequest  — Azure DevOps pull request model objects
 ```
+
+> The `vcs` modules are under development on the `feature/vcs` branch and are not published yet.
 
 ---
 
@@ -69,9 +68,6 @@ dependencies {
     testImplementation("io.github.wypeboard.foundation:test-date:0.1.0")
     testImplementation("io.github.wypeboard.foundation:test-database:0.1.0")
     testImplementation("io.github.wypeboard.foundation:test-utils:0.1.0")
-
-    // VCS model
-    implementation("io.github.wypeboard.foundation:core-vcs-ado-pullrequest:0.1.0")
 }
 ```
 
@@ -88,7 +84,6 @@ dependencies {
 | [logging/spring](logging/spring/README.md) | `spring-logging` | `@TraceLogging` AOP aspect for method-level trace logging |
 | [utils/core](utils/core/README.md) | `core-utils` | `PredicateUtils`, `StreamUtils` |
 | [utils/test](utils/test/README.md) | `test-utils` | `ExtentionHelper` for building JUnit 5 extensions |
-| [vcs/core/ado/pullrequest](vcs/core/ado/pullrequest/README.md) | `core-vcs-ado-pullrequest` | Jackson-mapped Azure DevOps pull request model |
 
 ---
 
