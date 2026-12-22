@@ -22,6 +22,8 @@ foundation
 │   └── test        — @TimeAware JUnit 5 extension for fixed-clock tests
 │
 ├── database/
+│   ├── core        — Entity identity and audit metadata interfaces
+│   ├── spring      — Opt-in Hibernate revision auditing
 │   └── test        — @DatabaseTest + @CleanDatabase for Testcontainers Postgres
 │
 ├── logging/
@@ -57,10 +59,12 @@ Pick the modules you need:
 ```kotlin
 dependencies {
     // Plain Java — no Spring required
+    implementation("io.github.wypeboard.foundation:core-database:0.1.0")
     implementation("io.github.wypeboard.foundation:core-date:0.1.0")
     implementation("io.github.wypeboard.foundation:core-utils:0.1.0")
 
     // Spring Boot enrichments
+    implementation("io.github.wypeboard.foundation:spring-database:0.1.0")
     implementation("io.github.wypeboard.foundation:spring-date:0.1.0")
     implementation("io.github.wypeboard.foundation:spring-logging:0.1.0")
 
@@ -80,6 +84,8 @@ dependencies {
 | [date/core](date/core/README.md) | `core-date` | `Interval`, `InstantProvider` interface, `IntervalUtils`, `InstantProviderUtils` |
 | [date/spring](date/spring/README.md) | `spring-date` | Spring configuration for `InstantProvider` (imported explicitly), config properties |
 | [date/test](date/test/README.md) | `test-date` | `@TimeAware` JUnit 5 extension, `DateAssertions` |
+| [database/core](database/core/README.md) | `core-database` | `IdentifiableEntity<ID>` and `AuditableEntity<ID>` |
+| [database/spring](database/spring/README.md) | `spring-database` | Hibernate `RevisionInterceptor`, imported explicitly |
 | [database/test](database/test/README.md) | `test-database` | `@DatabaseTest`, `@CleanDatabase`, Testcontainers Postgres extension |
 | [logging/spring](logging/spring/README.md) | `spring-logging` | `@TraceLogging` AOP aspect for method-level trace logging |
 | [utils/core](utils/core/README.md) | `core-utils` | `PredicateUtils`, `StreamUtils` |
